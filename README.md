@@ -129,7 +129,7 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.github.keluokeda.AndServer:plugin:2.1.13'
+        classpath 'com.github.keluokeda.AndServer:plugin:2.1.14'
         ...
     }
 }
@@ -152,8 +152,8 @@ apply plugin: 'com.yanzhenjie.andserver'
 ...
 
 dependencies {
-    implementation 'com.github.keluokeda.AndServer:api:2.1.13'
-    annotationProcessor 'com.github.keluokeda.AndServer:processor:2.1.13'
+    implementation 'com.github.keluokeda.AndServer:api:2.1.14'
+    annotationProcessor 'com.github.keluokeda.AndServer:processor:2.1.14'
     ...
 }
 ```
