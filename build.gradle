@@ -27,3 +27,10 @@ allprojects {
 task clean(type: Delete) {
     delete rootProject.buildDir
 }
+
+// JitPack runs `./gradlew publishToMavenLocal` at the root project.
+task publishToMavenLocal {
+    dependsOn ':annotation:publishToMavenLocal',
+            ':api:publishToMavenLocal',
+            ':processor:publishToMavenLocal'
+}
