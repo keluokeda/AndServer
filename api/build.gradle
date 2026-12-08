@@ -22,6 +22,10 @@ android {
         buildConfig true
     }
 
+    publishing {
+        singleVariant('release')
+    }
+
     buildTypes {
         release {
             buildConfigField "java.lang.String", "PROJECT_VERSION", "\"${POM_VERSION}\""

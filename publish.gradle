@@ -89,14 +89,16 @@ afterEvaluate {
     publishing {
         publications {
             uploadArchives(MavenPublication) {
-                artifacts = [javadocJar, sourcesJar]
-
-                if (components.hasWithName('java')) {
-                    from components.java
-                } else if (components.hasWithName('java-library')) {
-                    from components.java
-                } else if (components.hasWithName('release')) {
-                    from components.release
+                // AGP creates its software components during afterEvaluate,
+                // so the component must be selected in a nested afterEvaluate.
+                afterEvaluate {
+                    if (components.hasWithName('java')) {
+                        from components.java
+                    } else if (components.hasWithName('java-library')) {
+                        from components.java
+                    } else if (components.hasWithName('release')) {
+                        from components.release
+                    }
                 }
 
                 groupId = POM_GROUP_ID
@@ -131,6 +133,13 @@ afterEvaluate {
                         }
                     }
                 }
+
+                // Append the sources/javadoc jars (do NOT use `artifacts =`,
+                // which would overwrite the main artifact from components).
+                // Javadoc/sources jars are registered lazily; add them via
+                // task providers so the main artifact is preserved.
+                artifact(project.tasks.named('sourcesJar'))
+                artifact(project.tasks.named('javadocJar'))
             }
         }
 
