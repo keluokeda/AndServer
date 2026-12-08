@@ -160,6 +160,69 @@ dependencies {
 
 If you are using Kotlin, replace `annotationProcessor` with `ksp`.
 
+### Kotlin DSL (build.gradle.kts)
+
+For projects using `build.gradle.kts`, the same configuration looks like this.
+
+Root `build.gradle.kts`:
+
+```kotlin
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+        maven(url = "https://jitpack.io")
+    }
+
+    dependencies {
+        classpath("com.github.keluokeda.AndServer:plugin:2.1.14")
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven(url = "https://jitpack.io")
+    }
+}
+```
+
+Or with the modern `plugins {}` DSL in `settings.gradle.kts` (plugin marker is published as `com.yanzhenjie.andserver`):
+
+```kotlin
+// settings.gradle.kts
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven(url = "https://jitpack.io")
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven(url = "https://jitpack.io")
+    }
+}
+```
+
+```kotlin
+// module build.gradle.kts
+plugins {
+    id("com.yanzhenjie.andserver")
+}
+
+dependencies {
+    implementation("com.github.keluokeda.AndServer:api:2.1.14")
+    ksp("com.github.keluokeda.AndServer:processor:2.1.14")
+}
+```
+
 ## Contributing
 
 Before submitting pull requests, contributors must abide by the [agreement](./CONTRIBUTING.md) .
