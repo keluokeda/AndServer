@@ -129,8 +129,7 @@ buildscript {
     }
 
     dependencies {
-        // The gradle plugin is not published to JitPack, use the official one from Maven Central.
-        classpath 'com.yanzhenjie.andserver:plugin:2.1.12'
+        classpath 'com.github.keluokeda.AndServer:plugin:2.1.13'
         ...
     }
 }

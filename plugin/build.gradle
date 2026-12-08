@@ -1,5 +1,14 @@
 apply plugin: 'java-library'
 apply plugin: 'java-gradle-plugin'
+apply plugin: 'maven-publish'
+
+// Version/group are kept in sync with the root project so JitPack can
+// publish this module under the same tag.
+def rootProps = new Properties()
+file('../gradle.properties').withInputStream { rootProps.load(it) }
+
+group = rootProps.getProperty('POM_GROUP_ID')
+version = rootProps.getProperty('POM_VERSION')
 
 compileJava {
     sourceCompatibility = JavaVersion.VERSION_17
@@ -25,3 +34,13 @@ dependencies {
 
 // Local development builds are resolved through composite build (settings.gradle
 // of the root project); publishing is still possible from the root project.
+
+publishing {
+    publications {
+        plugin(MavenPublication) {
+            artifactId = 'plugin'
+
+            from components.java
+        }
+    }
+}

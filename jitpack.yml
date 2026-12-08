@@ -1,0 +1,9 @@
+jdk:
+  - openjdk25
+
+before_install:
+  - sdk install java 25.0.2.0+10-open || true
+
+install:
+  - ./gradlew -p plugin publishToMavenLocal --console=plain
+  - ./gradlew publishToMavenLocal --console=plain
