@@ -116,16 +116,20 @@ server.shutdown();
 
 ## Download
 
-Add the plugin to your project build script :
+The library is published on [JitPack](https://jitpack.io/#keluokeda/AndServer).
+
+Add the JitPack repository to your project build script:
 
 ```gradle
 buildscript {
     repositories {
         google()
         mavenCentral()
+        maven { url 'https://jitpack.io' }
     }
 
     dependencies {
+        // The gradle plugin is not published to JitPack, use the official one from Maven Central.
         classpath 'com.yanzhenjie.andserver:plugin:2.1.12'
         ...
     }
@@ -135,6 +139,7 @@ allprojects {
     repositories {
         google()
         mavenCentral()
+        maven { url 'https://jitpack.io' }
     }
 }
 ...
@@ -148,8 +153,8 @@ apply plugin: 'com.yanzhenjie.andserver'
 ...
 
 dependencies {
-    implementation 'com.yanzhenjie.andserver:api:2.1.12'
-    annotationProcessor 'com.yanzhenjie.andserver:processor:2.1.12'
+    implementation 'com.github.keluokeda.AndServer:api:2.1.13'
+    annotationProcessor 'com.github.keluokeda.AndServer:processor:2.1.13'
     ...
 }
 ```
