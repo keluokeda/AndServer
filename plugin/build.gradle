@@ -1,17 +1,27 @@
-apply plugin: plugin.javaLibrary
-apply plugin: plugin.javaPlugin
+apply plugin: 'java-library'
+apply plugin: 'java-gradle-plugin'
 
 compileJava {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+gradlePlugin {
+    plugins {
+        andServer {
+            id = 'com.yanzhenjie.andserver'
+            implementationClass = 'com.yanzhenjie.andserver.plugin.AndServerPlugin'
+        }
+    }
 }
 
 dependencies {
     compileOnly gradleApi()
-    api project(':annotation')
+    compileOnly 'com.android.tools.build:gradle-api:9.0.1'
 
-    implementation deps.android.plugin
-    implementation deps.poet
+    implementation 'com.squareup:javapoet:1.12.1'
+    implementation 'commons-io:commons-io:2.11.0'
 }
 
-apply from: publishScript
+// Local development builds are resolved through composite build (settings.gradle
+// of the root project); publishing is still possible from the root project.

@@ -1,13 +1,17 @@
-apply plugin: plugin.android
-apply plugin: plugin.andServer
+plugins {
+    id 'com.android.application'
+    id 'com.google.devtools.ksp'
+    id 'com.yanzhenjie.andserver'
+}
 
 android {
-    compileSdkVersion androidBuild.compileSdkVersion
+    namespace 'com.yanzhenjie.andserver.sample'
+    compileSdk androidBuild.compileSdkVersion
 
     defaultConfig {
         applicationId androidBuild.applicationId
-        minSdkVersion androidBuild.sampleMinSdkVersion
-        targetSdkVersion androidBuild.sampleTargetSdkVersion
+        minSdk androidBuild.sampleMinSdkVersion
+        targetSdk androidBuild.sampleTargetSdkVersion
         versionCode 1
         versionName POM_VERSION
     }
@@ -20,7 +24,7 @@ android {
 
 dependencies {
     implementation project(':api')
-    annotationProcessor project(':processor')
+    ksp project(':processor')
 
     implementation deps.android.material
     implementation deps.android.compat

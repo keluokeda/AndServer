@@ -21,8 +21,12 @@ import com.squareup.javapoet.TypeSpec;
 import com.yanzhenjie.andserver.annotation.AppInfo;
 import com.yanzhenjie.andserver.plugin.util.Constants;
 
-import org.apache.commons.io.FileUtils;
 import org.gradle.api.DefaultTask;
+import org.gradle.api.file.DirectoryProperty;
+import org.gradle.api.provider.Property;
+import org.gradle.api.tasks.CacheableTask;
+import org.gradle.api.tasks.Input;
+import org.gradle.api.tasks.OutputDirectory;
 import org.gradle.api.tasks.TaskAction;
 
 import java.io.File;
@@ -33,33 +37,28 @@ import javax.lang.model.element.Modifier;
 /**
  * Created by Zhenjie Yan on 4/11/20.
  */
-public class AppInfoGenerator extends DefaultTask {
+@CacheableTask
+public abstract class AppInfoGenerator extends DefaultTask {
 
     private static final char[] CHARS = {'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o',
         'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'};
 
-    private File outputDir;
-    private String appId;
-    private String packageName;
+    @Input
+    public abstract Property<String> getAppId();
+
+    @Input
+    public abstract Property<String> getPackageName();
+
+    @OutputDirectory
+    public abstract DirectoryProperty getOutputDir();
 
     public AppInfoGenerator() {
     }
 
-    public void setOutputDir(File outputDir) {
-        this.outputDir = outputDir;
-    }
-
-    public void setAppId(String appId) {
-        this.appId = appId;
-    }
-
-    public void setPackageName(String packageName) {
-        this.packageName = packageName;
-    }
-
     @TaskAction
     public void generate() throws Exception {
-        FileUtils.deleteDirectory(outputDir);
+        File outputDir = getOutputDir().get().getAsFile();
+        deleteRecursively(outputDir);
 
         Random random = new Random();
         StringBuilder builder = new StringBuilder();
@@ -67,6 +66,9 @@ public class AppInfoGenerator extends DefaultTask {
             int index = random.nextInt(CHARS.length);
             builder.append(CHARS[index]);
         }
+
+        String appId = getAppId().get();
+        String packageName = getPackageName().get();
 
         AnnotationSpec annotation = AnnotationSpec.builder(AppInfo.class)
             .addMember("value", "$S", appId)
@@ -80,6 +82,19 @@ public class AppInfoGenerator extends DefaultTask {
 
         JavaFile javaFile = JavaFile.builder(packageName, adapterClass).build();
         javaFile.writeTo(outputDir);
+    }
+
+    private static void deleteRecursively(File file) {
+        if (file == null || !file.exists()) {
+            return;
+        }
+        File[] children = file.listFiles();
+        if (children != null) {
+            for (File child : children) {
+                deleteRecursively(child);
+            }
+        }
+        file.delete();
     }
 
 }

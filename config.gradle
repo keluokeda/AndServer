@@ -1,5 +1,5 @@
 ext {
-    publishScript = 'https://raw.githubusercontent.com/yanzhenjie/GradleToMaven/master/publish.gradle'
+    publishScript = "$rootDir/publish.gradle"
 
     plugin = [
         javaLibrary   : 'java-library',
@@ -11,9 +11,9 @@ ext {
 
     androidBuild = [
         applicationId          : 'com.yanzhenjie.andserver.sample',
-        compileSdkVersion      : 30,
+        compileSdkVersion      : 34,
 
-        libraryMinSdkVersion   : 9,
+        libraryMinSdkVersion   : 14,
         libraryTargetSdkVersion: 30,
         sampleMinSdkVersion    : 14,
         sampleTargetSdkVersion : 30
@@ -21,7 +21,7 @@ ext {
 
     deps = [
         android: [
-            plugin    : 'com.android.tools.build:gradle:4.2.2',
+            plugin    : 'com.android.tools.build:gradle:9.0.1',
             annotation: 'androidx.annotation:annotation:1.1.0',
             compat    : 'androidx.appcompat:appcompat:1.1.0',
             material  : 'com.google.android.material:material:1.1.0',

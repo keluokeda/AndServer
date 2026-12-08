@@ -1,17 +1,25 @@
-apply plugin: plugin.androidLibrary
+plugins {
+    id 'com.android.library'
+    id 'com.yanzhenjie.andserver'
+}
 
 android {
-    compileSdkVersion androidBuild.compileSdkVersion
+    namespace 'com.yanzhenjie.andserver'
+    compileSdk androidBuild.compileSdkVersion
 
     defaultConfig {
-        minSdkVersion androidBuild.libraryMinSdkVersion
-        targetSdkVersion androidBuild.libraryTargetSdkVersion
+        minSdk androidBuild.libraryMinSdkVersion
+        targetSdk androidBuild.libraryTargetSdkVersion
         consumerProguardFiles 'proguard-rules.txt'
     }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     buildTypes {

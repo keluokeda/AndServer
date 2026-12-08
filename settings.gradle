@@ -1,5 +1,16 @@
+pluginManagement {
+    includeBuild 'plugin'
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
 include ':annotation'
 include ':api'
 include ':processor'
-include ':plugin'
 include ':sample'

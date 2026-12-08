@@ -154,7 +154,7 @@ dependencies {
 }
 ```
 
-If you are using Kotlin, replace `annotationProcessor` with `kapt`.
+If you are using Kotlin, replace `annotationProcessor` with `ksp`.
 
 ## Contributing
 
